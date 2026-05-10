@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page">
+
+  <div class="header">
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+      <div class="brand-text">
+        <h1>TaskFlow</h1>
+        <p>Personal task manager</p>
+      </div>
+    </div>
+    <div class="date-badge" id="date-badge"></div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span class="progress-label">Overall progress</span>
+      <span class="progress-pct" id="pct-label">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="input-panel">
+    <div class="input-top">
+      <input class="task-input" id="task-input" type="text" placeholder="What needs to be done today?" maxlength="120" />
+      <button class="add-btn" onclick="addTask()">
+        <svg viewBox="0 0 16 16" width="16" height="16" stroke="#fff" stroke-width="2.5" fill="none"><line x1="8" y1="2" x2="8" y2="14"/><line x1="2" y1="8" x2="14" y2="8"/></svg>
+        Add Task
+      </button>
+    </div>
+    <div class="input-bottom">
+      <select class="styled-select" id="cat-select">
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="Urgent">Urgent</option>
+        <option value="Other">Other</option>
+      </select>
+      <select class="styled-select" id="prio-select">
+        <option value="high">High Priority</option>
+        <option value="med">Medium Priority</option>
+        <option value="low">Low Priority</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="setFilter('all',this)">All tasks</button>
+    <button class="filter-btn" onclick="setFilter('active',this)">Active</button>
+    <button class="filter-btn" onclick="setFilter('done',this)">Completed</button>
+    <button class="filter-btn" onclick="setFilter('urgent',this)">Urgent</button>
+    <button class="filter-btn" onclick="setFilter('work',this)">Work</button>
+    <button class="filter-btn" onclick="setFilter('personal',this)">Personal</button>
+  </div>
+
+  <p class="section-label" id="section-label"></p>
+
+  <div class="task-list" id="task-list"></div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
